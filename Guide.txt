@@ -1,0 +1,95 @@
+1. REGISTER
+json{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password",
+    "password_confirmation": "password"
+}
+
+2. LOGIN
+json{
+    "email": "admin@inventory.com",
+    "password": "password"
+}
+
+3. CREATE CATEGORY
+json{
+    "name": "New Category",
+    "description": "Category description"
+}
+
+4. UPDATE CATEGORY
+json{
+    "name": "Updated Category",
+    "description": "Updated description"
+}
+
+5. CREATE SUPPLIER
+json{
+    "name": "New Supplier",
+    "email": "newsupplier@example.com",
+    "phone": "09123456789",
+    "address": "Calamba, Laguna"
+}
+
+6. UPDATE SUPPLIER
+json{
+    "name": "Updated Supplier",
+    "email": "updatedsupplier@example.com",
+    "phone": "09987654321",
+    "address": "Calamba, Laguna"
+}
+
+7. CREATE PRODUCT
+json{
+    "name": "Laptop",
+    "sku": "LAP-001",
+    "description": "Gaming Laptop",
+    "price": 45000.00,
+    "category_id": 1,
+    "supplier_id": 1
+}
+
+8. UPDATE PRODUCT
+json{
+    "name": "Updated Laptop",
+    "sku": "LAP-001",
+    "description": "Updated Gaming Laptop",
+    "price": 50000.00,
+    "category_id": 1,
+    "supplier_id": 1
+}
+
+9. CREATE INVENTORY
+json{
+    "product_id": 1,
+    "quantity": 50,
+    "type": "in",
+    "notes": "Initial stock"
+}
+
+10. UPDATE INVENTORY
+json{
+    "product_id": 1,
+    "quantity": 100,
+    "type": "adjustment",
+    "notes": "Stock adjustment"
+}
+
+NO BODY NEEDED FOR THESE:
+
+GET Profile
+GET All Categories
+GET Single Category /api/categories/1
+DELETE Category /api/categories/1
+GET All Suppliers
+GET Single Supplier /api/suppliers/1
+DELETE Supplier /api/suppliers/1
+GET All Products
+GET Single Product /api/products/1
+DELETE Product /api/products/1
+GET All Inventories
+GET Single Inventory /api/inventories/1
+DELETE Inventory /api/inventories/1
+GET Stock Summary
+POST Logout
