@@ -13,31 +13,28 @@ class AuthController extends Controller
     /**
      * Register a new user and return OAuth2 access token.
      */
-    public function register(Request $request)
-    {
-        $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
+  public function register(Request $request)
+{
+    $request->validate([
+        'name' => 'required',
+        'email' => 'required|email|unique:users',
+        'password' => 'required|min:6|confirmed',
+    ]);
 
-        $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
-            'role'     => 'user',
-        ]);
+    $user = User::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'password' => bcrypt($request->password),
+        'role' => 'user',
+    ]);
 
-        $tokenResult = $user->createToken('Personal Access Token');
-        $token       = $tokenResult->accessToken;
+    $token = $user->createToken('auth')->accessToken;
 
-        return response()->json([
-            'message'      => 'User registered successfully.',
-            'token_type'   => 'Bearer',
-            'access_token' => $token,
-            'user'         => $user,
-        ], 201);
-    }
+    return response()->json([
+        'token' => $token,
+        'user' => $user
+    ]);
+}
 
     /**
      * Login using OAuth2 Password Grant and return access token.
